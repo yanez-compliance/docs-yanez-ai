@@ -4,7 +4,7 @@
 
 **yid** — The stable unique Yanez ID for a user. An opaque identifier (not a KYC identity), constant across tiers and sessions.
 
-**Bio-derived key** — A BLS12-381 cryptographic key derived from the user's biometric on-device. The biometric never leaves the device.
+**Bio-derived key** — A BLS12-381 cryptographic key derived from the user's biometric. The YanezYID mobile app derives keys on the device.
 
 **Threshold tier** — An assurance level (e.g. `low`, `medium`, `high`). Each tier has its own group public key. Tiers are ordered; a higher tier means greater biometric agreement.
 

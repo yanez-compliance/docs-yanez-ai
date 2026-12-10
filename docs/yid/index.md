@@ -13,8 +13,10 @@ hide:
 ## Verify a user's biometric identity — without holding their biometrics
 
 Yanez lets your application confirm that a user holds a Yanez biometric
-identity. Biometric data never leaves the user's device, your signing keys never
-leave your backend, and every partner request is signed end to end.
+identity. In the mobile app, biometric camera processing stays on the user's
+device. For browser capture, Yanez processes the camera images on its server.
+Your signing keys stay on your backend, and every partner request is signed
+end to end.
 
 [Start the quickstart](quickstart.md){ .md-button .md-button--primary }
 [Browse the API reference](api/backend-api.md){ .md-button }
@@ -37,7 +39,7 @@ leave your backend, and every partner request is signed end to end.
 
     ---
 
-    Browser front end, partner backend as the trust boundary, QR or link handoff.
+    Browser capture with the Chrome extension or mobile handoff with a QR code or link.
 
     [:octicons-arrow-right-24: Web integration](platforms/web.md)
 

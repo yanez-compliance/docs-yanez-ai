@@ -8,8 +8,9 @@ Do not infer internal structure from the value.
 
 ## Bio-Derived Keys (BLS)
 
-YanezYID derives cryptographic keys from the user's biometric on-device.
-The biometric never leaves the device and is never stored.
+The YanezYID mobile app derives cryptographic keys from the user's biometric
+on the device. Mobile camera images stay on the device. See
+[Web App Integration](../yid/platforms/web.md#choose-a-flow) for browser capture.
 
 The scheme is **BLS12-381 G2Basic**:
 

@@ -124,7 +124,10 @@ nav:
           - API Reference: yid/api/backend-api.md
           - Errors: yid/api/errors.md
       - Platform Guides:
-          - Web Apps: yid/platforms/web.md
+          - Web Apps:
+              - Overview: yid/platforms/web.md
+              - Browser Registration: yid/platforms/web-extension-registration.md
+              - Browser Signing: yid/platforms/web-extension-signing.md
           - Android Apps: yid/platforms/android.md
           - iPhone Apps: yid/platforms/ios.md
       - Going Live:

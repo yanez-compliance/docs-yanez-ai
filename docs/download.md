@@ -5,9 +5,9 @@ description: Get the YanezYID app, check supported versions, and test deep links
 
 # Download YanezYID
 
-**YanezYID** performs biometric capture on the user's device. Biometric data
-never leaves the device — the app returns only a `yid` and a BLS-signed
-attestation to your callback.
+The **YanezYID mobile app** performs biometric capture and processing on
+the user's device. Camera images stay on the device. The app returns a `yid`
+and a BLS-signed attestation to your callback.
 
 Partner applications do **not** embed this app. They hand off to it with a
 [signed deep link](yid/deep-link-signing.md).
