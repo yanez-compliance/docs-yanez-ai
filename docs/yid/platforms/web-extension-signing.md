@@ -11,7 +11,7 @@ A browser YID can sign in-page when `YanezYID.identity()` reports `linked: true`
 Create `POST /api/yanez/web-sign` on your website. The browser calls your endpoint. Your server creates the signed request, obtains a grant from the registry, and exchanges it at the broker. The extension uses the same broker for preflight and capture.
 
 1. Check the user's session or pending sign-in and enforce your origin and CSRF policy. Resolve the action, expected YID, and linked subject. Treat browser-supplied `yid` and `sub` as hints. Create a UUIDv4 request ID, a fresh nonce, and an expiry within five minutes.
-2. Build and save a signed `yanezbio://sign?…` request. Percent-encode each query value.
+2. Build and save a signed `yanezbio://sign?…` request. Encode each query value with JavaScript `encodeURIComponent` or Python `urllib.parse.quote(value, safe='')`. Spaces must be `%20`, not `+`, and the `:` and `/` in `callback` must be `%3A` and `%2F`, in uppercase. Do not use form encoders such as `URLSearchParams` or Python `urlencode`, or Python `quote` without `safe=''`. Yanez refuses those requests.
 
    | Query field | Value |
    | --- | --- |
