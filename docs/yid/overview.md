@@ -3,11 +3,13 @@
 YanezYID lets a partner verify that a user has a Yanez biometric
 identity.
 
-YanezYID is a Proof-of-Humanity / Proof-of-Uniqueness system. Biometric
-features are turned into cryptographic keys on the user's device, on
-the fly — the biometric never leaves the device and is never stored. Because
-the keys can only be produced by the live person, a valid signature is proof
-of presence (liveness), not merely possession of a stored secret.
+YanezYID is a Proof-of-Humanity / Proof-of-Uniqueness system. In the
+mobile app, biometric features are turned into cryptographic keys on the
+user's device. Camera images stay on the device. The live person produces
+the keys, so a valid signature provides proof of presence (liveness).
+
+With the [Chrome extension](platforms/web.md#choose-a-flow), a Yanez-operated
+web processing server handles camera images.
 
 A partner integration uses YanezYID to:
 
@@ -16,8 +18,8 @@ A partner integration uses YanezYID to:
   registry.
 - Gate sensitive actions on a fresh biometric signature (step-up / 2FA).
 
-The partner does **not** capture biometrics, derive keys, or establish
-uniqueness. Those live in the Yanez app (on-device) and the Yanez registry.
+Yanez handles biometric capture, key derivation, and uniqueness checks.
+The partner receives the YID and verifies signatures for its own requests.
 
 The main identifiers are:
 
@@ -27,6 +29,8 @@ The main identifiers are:
 - `public_key`: a user public key associated with a Yanez identity record.
 
 ## Architecture
+
+The diagram and roles below describe the mobile app flow.
 
 | Role | Responsibility |
 | --- | --- |

@@ -10,13 +10,20 @@ Browser
 
 The browser must never receive the partner private signing key.
 
-## Recommended Flow
+## Choose a flow
+
+- **Browser capture.** Integrate the YanezYID Chrome extension with the SDK hosted on your assigned Web YID origin, called the broker. Use one broker origin per environment. Start with [browser registration](web-extension-registration.md) in an iframe on the exact origin where you will offer [browser signing](web-extension-signing.md). Start signing from the top-level partner page. Keep your partner signing key on your backend.
+- **Mobile handoff.** Open YanezYID on iOS or Android with a signed link or QR code. See [Deep Link Signing](../deep-link-signing.md).
+
+During browser capture, the extension sends camera images to a Yanez-operated processing server. The partner site does not receive those images. With the mobile app, camera image processing stays on the user's device.
+
+## Mobile handoff flow
 
 1. The browser asks the partner backend to start or continue a Yanez flow.
 2. The partner backend creates any required signed Yanez request.
 3. The partner backend stores local pending state.
 4. The browser displays the returned link or QR code (see [Deep Link Signing](../deep-link-signing.md)).
-5. YanezYID or the browser ceremony completes.
+5. The user completes the flow in the YanezYID mobile app.
 6. The partner backend validates the resulting `yid` with Yanez.
 
 ## Backend Responsibilities
