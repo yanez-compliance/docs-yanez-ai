@@ -31,7 +31,7 @@ There is one exact path, `/open`, with nothing beneath it (`/open/foo` is a
 | `message` | yes | Base64url-encoded payload the app signs verbatim (see [Message Payload](#message-payload)). |
 | `callback` | yes | URL YanezYID delivers the result to — an HTTPS endpoint on your backend for `method=post`, or any URL the phone can open for `method=redirect`. Percent-encode it. There is no callback-domain allowlist. See [Delivery Modes](callback.md#delivery-modes). |
 | `method` | yes | `post` or `redirect` — selects callback delivery (case-insensitive). Must be present and non-empty or the link is rejected; an unrecognized value falls back to `redirect`. See [Delivery Modes](callback.md#delivery-modes). |
-| `request_id` | yes | Unique per-request identifier (a UUID works, but the app treats it as an opaque string). Use a fresh value per request. With `return_url`, see [Return URL](#return-url) for the required format. |
+| `request_id` | yes | Unique per-request identifier (a UUID works, but the app treats it as an opaque string). Use a fresh value per request. |
 | `event` | yes | See [Supported Events](#supported-events). |
 | `description` | yes | Short human-readable label shown in YanezYID. Not shown when the link has terms. |
 | `terms` | no | What the user is approving, shown as a title, a summary, and labeled rows. Requires `method=post`. See [Approval Terms](#approval-terms). |
@@ -157,16 +157,16 @@ phone. After the user approves with a face scan and your callback accepts the
 in the phone's browser, so the user lands back on your page. A decline does
 not open it.
 
-`return_url` is an HTTPS URL on your callback's host, percent-encoded in the
-link. It carries one extra query parameter, `resume_challenge`, set to the
-link's `request_id`:
+`return_url` is a page on the same host as your `callback`, percent-encoded
+in the link. Add `resume_challenge=<request_id>` to its query so your page
+knows which request to show when it opens:
 
 ```
-https://app.example.com/vault?tab=keys&resume_challenge=admin-3f9c0a1b2d4e5f60718293a4b5c6d7e8
+https://app.example.com/vault?tab=keys&resume_challenge=<request_id>
 ```
 
-The link's `terms` must show the user that destination, without
-`resume_challenge`, in a row labeled `Return URL`:
+Show the user where they will land by adding a `Return URL` row to `terms`,
+with the same URL minus `resume_challenge`:
 
 ```json
 {
@@ -179,39 +179,23 @@ The link's `terms` must show the user that destination, without
 }
 ```
 
-| Field | Required | Notes |
-| --- | --- | --- |
-| `return_url` | yes | HTTPS URL on the same host as `callback`. Percent-encode it in the link. |
-| `resume_challenge` | yes | Query parameter inside `return_url`, equal to `request_id`. Your page reads it to find the request. |
-| `request_id` | yes | `admin-` followed by 32 lowercase hex characters, such as `admin-3f9c0a1b2d4e5f60718293a4b5c6d7e8`. |
-| `Return URL` row | yes | One row in `terms.details`. Its value is `return_url` with only `resume_challenge` removed, character for character. |
-
 Rules:
 
 - A link with `return_url` must have `terms` and use `method=post`.
-- A link can have only one `return_url`, and `terms` only one `Return URL`
-  row.
-- `return_url` starts with `https://` and has at most 2,048 characters of
-  printable ASCII. It has no `\`, `#` fragment, user name, password, or port, and
-  no `%` escapes in the path. The query may use `%` escapes.
-- Its host is a domain name in lowercase letters, digits, and hyphens, such
-  as `app.example.com`, not an IP address or `localhost`.
-- `callback` uses HTTPS with no user name or port, and has exactly the same
-  host as `return_url`.
-- Write `return_url` the way a browser would, so it doesn't change when
-  parsed.
-- `return_url` is a parameter like any other: `app_sig` covers it, and it
-  shares the link's 4,096-character limit.
+- `return_url` and `callback` are HTTPS URLs on the same domain name, such
+  as `app.example.com`, with no port or login. `return_url` has no `#`
+  fragment and is at most 2,048 characters.
+- The `Return URL` row matches `return_url` exactly, apart from
+  `resume_challenge`.
+- Use one `return_url` and one `Return URL` row.
 
-If a rule fails, YanezYID ignores `return_url` and shows no error. The user
-still approves, and your callback still receives the signed decision, but the
-browser does not open.
+If a rule isn't met, YanezYID skips the return and shows no error. The user
+still approves, and your callback still receives the signed decision; the
+user just switches back to the browser on their own.
 
 When your page opens, look up the request from `resume_challenge` and show
 the result your backend verified. The page opening is not an approval; only
-the signed decision your callback verified is. If the browser does not open,
-the approval still stands, and the user switches back to the browser on their
-own.
+the signed decision your callback verified is.
 
 Leave out `return_url` when the user scans a QR code from a computer. Your
 page on the computer gets the result as usual (see
@@ -220,7 +204,9 @@ shows its Done screen on the phone.
 
 **Note:** YanezYID supports `return_url` from version 1.6.0 on iOS and
 Android. Older versions ignore it, so keep your page able to show the result
-when the user switches back on their own.
+when the user switches back on their own. Current versions also only return
+when `request_id` is `admin-` followed by 32 lowercase hex characters, such as
+`admin-3f9c0a1b2d4e5f60718293a4b5c6d7e8`.
 
 ## Signing
 
