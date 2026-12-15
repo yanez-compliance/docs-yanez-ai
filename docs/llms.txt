@@ -27,6 +27,7 @@ Pulse key facts:
 - [Partner concepts](https://raw.githubusercontent.com/yanez-compliance/docs-yanez-ai/main/docs/yid/concepts.md): Partner accounts, Ed25519 signing keys, and sandbox versus production
 - [Authentication](https://raw.githubusercontent.com/yanez-compliance/docs-yanez-ai/main/docs/yid/authentication.md): Ed25519 request signatures for partner backend requests; bearer API keys are not used
 - [Deep link signing](https://raw.githubusercontent.com/yanez-compliance/docs-yanez-ai/main/docs/yid/deep-link-signing.md): Build and sign the HTTPS App Link that opens YanezYID
+- For YID browser sign-in challenges only, the optional signed deep-link parameter `return_url` reopens the disclosed page after approval and POST delivery. It requires a matching `resume_challenge`. Keep using the callback for verification.
 - [Callback verification](https://raw.githubusercontent.com/yanez-compliance/docs-yanez-ai/main/docs/yid/callback.md): Verify the signed result YanezYID POSTs to the partner backend's callback URL
 - [Backend API](https://raw.githubusercontent.com/yanez-compliance/docs-yanez-ai/main/docs/yid/api/backend-api.md): The partner-facing API surface
 - [Errors](https://raw.githubusercontent.com/yanez-compliance/docs-yanez-ai/main/docs/yid/api/errors.md): HTTP status codes and JSON error bodies
@@ -47,6 +48,7 @@ Pulse key facts:
 
 - [Choosing an integration path](https://raw.githubusercontent.com/yanez-compliance/docs-yanez-ai/main/docs/pulse/integration-options.md): Four layers, from raw HTTP to MCP, over one shared contract, and which one fits which runtime
 - [HTTP quickstart](https://raw.githubusercontent.com/yanez-compliance/docs-yanez-ai/main/docs/pulse/http-quickstart.md): Create, poll, verify, and consume an authorization over the five HTTP routes, with the idempotency and long-poll rules
+- For Pulse approvals, `terms.return_url` is optional HTTPS navigation after approval. Include it in whole-terms comparisons and verify the receipt independently.
 - [Terms](https://raw.githubusercontent.com/yanez-compliance/docs-yanez-ai/main/docs/pulse/terms.md): Every required field of the `terms` object the human approves, including the `amount` and `details` shapes the YID app renders
 - [Receipts](https://raw.githubusercontent.com/yanez-compliance/docs-yanez-ai/main/docs/pulse/receipts.md): The claim profile of the signed receipt, how Yanez signs it, and how verification keys rotate
 - [Action enforcement](https://raw.githubusercontent.com/yanez-compliance/docs-yanez-ai/main/docs/pulse/action-enforcement.md): The contract for the boundary that turns a verified receipt into an action

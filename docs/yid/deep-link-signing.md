@@ -35,6 +35,7 @@ There is one exact path, `/open`, with nothing beneath it (`/open/foo` is a
 | `event` | yes | See [Supported Events](#supported-events). |
 | `description` | yes | Short human-readable label shown in YanezYID. Not shown when the link has terms. |
 | `terms` | no | What the user is approving, shown as a title, a summary, and labeled rows. Requires `method=post`. See [Approval Terms](#approval-terms). |
+| `return_url` | no | For [browser sign-in](#return-to-the-browser) with a signed challenge only. Percent-encode the destination and include it before signing the link. |
 | `app_id` | yes | Your `partner_id` (e.g. `ptr_416582cd9ea9bb6c3750de1c`). |
 | `kid` | no | Signing key id. Include if you manage multiple keys. |
 | `app_sig` | yes | Ed25519 signature. **Must be the last parameter.** |
@@ -147,6 +148,34 @@ If a rule fails, YanezYID shows an error and sends nothing, and
 sign only `message`. Set `description` to something like "Update YanezYID to
 approve this transfer", and treat a callback without a signed decision as not
 approved.
+
+## Return to the browser
+
+For a browser sign-in challenge, YanezYID can reopen the sign-in page after
+the user approves and the app successfully delivers the POST callback.
+Use `callback` for the signed decision. Use `return_url` only for navigation.
+For ordinary signing requests, omit `return_url`.
+
+For example, suppose your callback is on `https://auth.example.com` and your
+challenge has the request ID `admin-0123456789abcdef0123456789abcdef`.
+
+1. Set `method=post`. Include exactly one row in the signed `terms.details`
+   with the label `Return URL` and the value `https://auth.example.com/login?next=%2Faccount`.
+2. Append `&resume_challenge=admin-0123456789abcdef0123456789abcdef` to that
+   URL. Use `?` instead of `&` if the page has no query string.
+3. Percent-encode the entire destination as a single `return_url` query
+   parameter on the deep link. Include it in the bytes covered by `app_sig`.
+
+The app checks that `request_id` is `admin-` followed by 32 lowercase hex digits
+and that exactly one `resume_challenge` matches it. Removing that parameter
+must leave the disclosed URL exactly as shown, including query encoding.
+Use HTTPS and the same host as the callback. Omit credentials, explicit ports
+and fragments. Use a lowercase DNS host and a plain path without percent escapes.
+
+If the destination is missing, duplicated or invalid, the app skips browser
+return. Denial also skips it. If the browser fails to open, check the verified
+[callback](callback.md) before deciding what to show. Do not submit the
+approval again.
 
 ## Signing
 
