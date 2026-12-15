@@ -23,6 +23,7 @@ is capped at 4 KB of compact JSON, and the server answers `413` above that.
 | `merchant` | yes | string | The seller, counterparty, or service name the approver recognizes |
 | `details` | yes | array | The rows the app renders as a table, described below |
 | `currency` | no | string | ISO 4217 alpha-3 code from the server's configured allowlist. Required whenever `amount` is present |
+| `return_url` | no | string | [Web page to reopen after approval](#return-to-a-web-page-after-approval) |
 | `amount` | no | object | What gets charged. Omit for non-financial actions |
 
 For an action such as signing a document, granting access, or publishing content, omit
@@ -80,6 +81,32 @@ Omit it, or send `null`, and the app falls back to the label on the agent key. A
 string is a `422` rather than a fallback, because the app reads `null` as "use the key's
 label" and a blank string as "show nothing", so the server refuses the one that renders
 an empty name. Any non-string value is a `422` as well.
+
+## Return to a web page after approval
+
+If the user starts in a browser, include `return_url` in the signed `terms`
+object to let the YID app reopen the page after an accepted approval.
+For example, add this field alongside `action` and `details` in your terms.
+
+```json
+{
+  "return_url": "https://shop.example.com/orders/42"
+}
+```
+
+Use an HTTPS URL of up to 2,048 printable ASCII characters, with a lowercase
+DNS hostname and no spaces, credentials, explicit port, fragment or percent
+escapes in the path. Keep secrets and receipts out of the URL.
+
+For Agent Control, if `terms` also includes `agent_run_id`, the ID must be
+32 lowercase hexadecimal digits. The entire query string must be
+`resume=<agent_run_id>` with the same ID and no other parameters.
+
+A missing or invalid web destination disables automatic browser return.
+The user can still approve the request. On return, authenticate the browser
+session and verify the signed receipt before acting. Include `return_url`
+in the terms you compare with the receipt. Opening the page alone proves
+nothing about the decision.
 
 ## Financial example
 
