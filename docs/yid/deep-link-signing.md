@@ -186,16 +186,19 @@ Rules:
   as `app.example.com`, with no port or login. `return_url` has no `#`
   fragment and is at most 2,048 characters.
 - The `Return URL` row matches `return_url` exactly, apart from
-  `resume_challenge`.
-- Use one `return_url` and one `Return URL` row.
+  `resume_challenge`. Preserve the order and encoding of the other query
+  parameters. Use a lowercase host and a path without percent escapes.
+- Use one `return_url`, one `Return URL` row and one `resume_challenge` that
+  matches `request_id`. Include `return_url` before computing `app_sig`.
 
 If a rule isn't met, YanezYID skips the return and shows no error. The user
 still approves, and your callback still receives the signed decision; the
 user just switches back to the browser on their own.
 
 When your page opens, look up the request from `resume_challenge` and show
-the result your backend verified. The page opening is not an approval; only
-the signed decision your callback verified is.
+the result your backend verified. Use the verified decision as proof of approval.
+If the browser fails to open, let the user return manually. Do not submit
+the approval again.
 
 Leave out `return_url` when the user scans a QR code from a computer. Your
 page on the computer gets the result as usual (see
