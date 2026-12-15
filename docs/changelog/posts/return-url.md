@@ -6,10 +6,10 @@ categories:
   - Docs
 ---
 
-# Return URL
+# Return URL in YanezYID 1.7.0
 
-YanezYID 1.6.0 and later can open your page in the phone's browser after the
-user approves. This was not documented until now.
+YanezYID 1.7.0 for iOS and Android lets you return users to your page after
+approval using your own request IDs.
 
 <!-- more -->
 
@@ -19,6 +19,9 @@ user approves. This was not documented until now.
   the same phone, YanezYID opens `return_url` there after the user approves
   and your callback accepts the signed decision. A decline does not open it.
   See [Return URL](../../yid/deep-link-signing.md#return-url).
+- **Partner request IDs.** No prefix is required. Set `resume_challenge` to
+  the exact `request_id`, including letter case. For example, use `req_123`
+  in both places.
 - **`Return URL` row in `terms`.** The link's `terms` must show the destination
   in a row labeled `Return URL`, so the user sees it and their signature
   covers it.

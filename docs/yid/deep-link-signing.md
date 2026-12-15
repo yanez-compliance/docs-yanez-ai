@@ -35,7 +35,7 @@ There is one exact path, `/open`, with nothing beneath it (`/open/foo` is a
 | `event` | yes | See [Supported Events](#supported-events). |
 | `description` | yes | Short human-readable label shown in YanezYID. Not shown when the link has terms. |
 | `terms` | no | What the user is approving, shown as a title, a summary, and labeled rows. Requires `method=post`. See [Approval Terms](#approval-terms). |
-| `return_url` | no | Your page, opened in the phone's browser after the user approves. Requires `terms` and `method=post`. See [Return URL](#return-url). |
+| `return_url` | no | **YanezYID 1.7.0+**. Your page, opened in the phone's browser after the user approves. Requires `terms` and `method=post`. See [Return URL](#return-url). |
 | `app_id` | yes | Your `partner_id` (e.g. `ptr_416582cd9ea9bb6c3750de1c`). |
 | `kid` | no | Signing key id. Include if you manage multiple keys. |
 | `app_sig` | yes | Ed25519 signature. **Must be the last parameter.** |
@@ -151,6 +151,8 @@ approved.
 
 ## Return URL
 
+**Available in YanezYID 1.7.0 on iOS and Android.**
+
 Add `return_url` when the user opens your link in the browser on the same
 phone. After the user approves with a face scan and your callback accepts the
 [signed decision](callback.md#signed-decisions), YanezYID opens `return_url`
@@ -158,11 +160,12 @@ in the phone's browser, so the user lands back on your page. A decline does
 not open it.
 
 `return_url` is a page on the same host as your `callback`, percent-encoded
-in the link. Add `resume_challenge=<request_id>` to its query so your page
-knows which request to show when it opens:
+in the link. Set `resume_challenge` to your exact `request_id`, including
+letter case. For example, if `request_id` is `req_123`, use this destination
+before percent-encoding it:
 
 ```
-https://app.example.com/vault?tab=keys&resume_challenge=<request_id>
+https://app.example.com/vault?tab=keys&resume_challenge=req_123
 ```
 
 Show the user where they will land by adding a `Return URL` row to `terms`,
@@ -182,6 +185,8 @@ with the same URL minus `resume_challenge`:
 Rules:
 
 - A link with `return_url` must have `terms` and use `method=post`.
+- Choose a `request_id` of 1–128 ASCII characters from `A–Z`, `a–z`, `0–9`,
+  `.`, `_`, `:` and `-`. No prefix is required.
 - `return_url` and `callback` are HTTPS URLs on the same domain name, such
   as `app.example.com`, with no port or login. `return_url` has no `#`
   fragment and is at most 2,048 characters.
@@ -205,11 +210,8 @@ page on the computer gets the result as usual (see
 [Client Result Delivery](callback.md#client-result-delivery)), and YanezYID
 shows its Done screen on the phone.
 
-**Note:** YanezYID supports `return_url` from version 1.6.0 on iOS and
-Android. Older versions ignore it, so keep your page able to show the result
-when the user switches back on their own. Current versions also only return
-when `request_id` is `admin-` followed by 32 lowercase hex characters, such as
-`admin-3f9c0a1b2d4e5f60718293a4b5c6d7e8`.
+For earlier app versions, keep your page ready to show the verified result
+when the user switches back manually.
 
 ## Signing
 
