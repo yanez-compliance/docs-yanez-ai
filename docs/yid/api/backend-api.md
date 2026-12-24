@@ -47,7 +47,9 @@ Unknown fields are rejected with `422`.
 }
 ```
 
-The pair is confirmed only when **both** are `true`.
+The pair is confirmed only when **both** are `true`. If Yanez has turned on the
+[strong device check](#strong-device-check) for your account, the response has a
+third field, which you must also check.
 
 | `yid` exists | `public_key` sent | Key bound | `yid_valid` | `public_key_valid` |
 | :---: | :---: | :---: | :---: | :---: |
@@ -62,6 +64,46 @@ on the booleans, not the HTTP status. The endpoint only tells you whether the
 key you supplied is bound — it never enumerates the keys on a record. A `yid`
 may carry several keys; this endpoint only tests membership. Duplicate
 detection happens at enrollment.
+
+### Strong Device Check
+
+!!! note "Availability"
+
+    This check is available in the test environment only. Ask Yanez to confirm
+    the production date before you rely on it there.
+
+Google Play Integrity is Google's service for checking that an Android phone is
+genuine and hasn't been tampered with. `MEETS_STRONG_INTEGRITY` is its strictest
+result. If you need Android phones to pass at that level,
+[ask Yanez](../../support.md#get-in-touch) to turn on the strong device check
+for your account. It doesn't apply to iPhone or web users. Your responses then
+include `registration_strong_integrity`:
+
+```json
+{
+  "yid_valid": true,
+  "public_key_valid": true,
+  "registration_strong_integrity": true
+}
+```
+
+| `registration_strong_integrity` | Meaning | What to do |
+| :---: | --- | --- |
+| `true` | The Android phone that registered this key had the strong result at its latest registration. | Continue. |
+| `false` | The Android phone didn't have the strong result, or Yanez has no result for this key. | Refuse the signature or enrollment. |
+| `null` | The check doesn't apply. The key was registered on an iPhone or the web, you didn't send `public_key`, or the key isn't valid for this `yid`. | Decide on `yid_valid` and `public_key_valid`. |
+| Field missing | The check isn't turned on for your account in this environment. | If you rely on the check, refuse and contact Yanez. Otherwise, decide on `yid_valid` and `public_key_valid`. |
+
+- Send the key that made the signature: the `group_public_key` in the callback's
+  `keys` entry for `matched_tier`. Without a key, the field is always `null`.
+- The result comes from the phone's latest registration, not from the signature
+  you are checking.
+- A key registered before Yanez started storing this result returns `false` until
+  the same key is registered again from a phone that passes. Registering a
+  different key, such as on a second phone, doesn't change it.
+- YanezYID signs on the phone and sends the result directly to you, so Yanez
+  can't block the signature. The check protects you only if you refuse when the
+  field is `false` or missing.
 
 ### Errors
 
@@ -86,6 +128,7 @@ BASE_URL   = "https://ptest.yanez.ai"
 PARTNER_ID = "ptr_..."
 KEY_ID     = "key-1"
 PRIVATE_KEY = "..."  # 32-byte Ed25519 private key as hex
+STRONG_DEVICE_CHECK = False  # True if Yanez turned on the check for your account
 
 
 def b64url(raw: bytes) -> str:
@@ -127,6 +170,9 @@ def validate_pair(yid: str, public_key: Optional[str] = None) -> dict:
 if __name__ == "__main__":
     result = validate_pair(yid="<yid>", public_key="0x<hex>")
     confirmed = result["yid_valid"] and result["public_key_valid"]
+    # Treat a missing field like false, so a setup mistake can't skip the check.
+    if STRONG_DEVICE_CHECK and result.get("registration_strong_integrity", False) is False:
+        confirmed = False
     print("Confirmed" if confirmed else f"Rejected: {result}")
 ```
 

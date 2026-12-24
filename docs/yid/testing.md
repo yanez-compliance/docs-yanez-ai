@@ -14,6 +14,7 @@ Use sandbox credentials and sandbox Yanez URLs for all integration testing.
 | Record validation | Missing `yid` returns `yid_valid: false`. |
 | Record validation | Bound public key returns `public_key_valid: true`. |
 | Record validation | Wrong public key returns `public_key_valid: false`. |
+| Strong device check, if on for your account | A response with `registration_strong_integrity: false`, or without the field, is refused. `null` and `true` are not refused by this check. |
 | Platform flow | User can complete the flow from the partner app. |
 | Platform flow | Cancellation and retry are handled cleanly. |
 | Key rotation | New key can be activated before old key is revoked. |
