@@ -13,6 +13,15 @@ backend.
 | Partner backend | Signs partner API requests and validates resulting `yid` values. |
 | Yanez backend | Verifies partner signatures, attestation, and record state. |
 
+## Device Requirements
+
+To register, an Android phone must pass Google Play Integrity, Google's check
+that the phone is genuine, at the `MEETS_DEVICE_INTEGRITY` level or higher.
+Emulators and most rooted phones don't pass.
+
+If you need the stricter `MEETS_STRONG_INTEGRITY` level, see
+[Strong Device Check](../api/backend-api.md#strong-device-check).
+
 ## Public Key Discovery
 
 When the Android app needs to verify a partner-signed payload, it can fetch the
@@ -56,3 +65,5 @@ returned `yid` using:
 POST /api/partners/records/validate
 ```
 
+If the strong device check is on for your account, include the user's
+`public_key` and refuse when `registration_strong_integrity` is `false`.

@@ -218,7 +218,7 @@ print(response.status_code, response.json())
 
 | You see | Meaning |
 | --- | --- |
-| `200 {"yid_valid": false, "public_key_valid": null}` | :material-check: Signature accepted. You are integrated. |
+| `200 {"yid_valid": false, "public_key_valid": null}` | :material-check: Signature accepted. You are integrated. Accounts with the [strong device check](api/backend-api.md#strong-device-check) also get `"registration_strong_integrity": null`. |
 | `401` | Signature rejected. See the troubleshooting table below. |
 | `422` | Body is missing `yid`, has an unknown field, or is invalid JSON. |
 | `429` | Over 60 requests per 60 seconds from your IP. Back off and retry. |

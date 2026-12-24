@@ -31,6 +31,9 @@ Before production launch, confirm:
 
 - Registry check (`POST /api/partners/records/validate`) is called at
   enrollment before persisting the binding.
+- If the [strong device check](api/backend-api.md#strong-device-check) is on for
+  your account, your backend sends the signing `public_key` for every callback
+  and refuses when `registration_strong_integrity` is `false`.
 - If registry is unavailable at enrollment, binding is stored as provisional
   and backfilled — uniqueness guarantees are not claimed until confirmed.
 
