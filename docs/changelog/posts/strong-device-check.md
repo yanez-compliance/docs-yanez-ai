@@ -35,6 +35,8 @@ If the check isn't on for your account, your responses don't change.
     - Phones that register from the link of a partner with the strong device
       check.
     - Phones that connect from a data center IP address, which can include a VPN.
-      This applies to users of every partner.
+      This applies to users of every partner, and also when a registered phone
+      signs in to Yanez. Features such as Pulse approvals can fail until the user
+      changes networks.
 
 See [Device Requirements](../../yid/platforms/android.md#device-requirements).

@@ -26,10 +26,10 @@ in two cases:
   link.** Yanez turns this check on for selected partners. See
   [Strong Device Check](../api/backend-api.md#strong-device-check).
 - **The phone connects from a data center.** This applies to users of every
-  partner. It means that Yanez identifies the phone's IP address as part of a
-  hosting network, not a home or mobile one. A VPN can cause this. The rule also
-  applies when a registered phone signs in to Yanez, so features that need Yanez,
-  such as Pulse approvals, can fail until the user changes networks.
+  partner when the phone's IP address is classified as a data center address. A
+  VPN can cause this. The rule also applies when a registered phone signs in to
+  Yanez, so features that need Yanez, such as Pulse approvals, can fail until the
+  user changes networks.
 
 If a phone doesn't pass, Yanez refuses the registration, and YanezYID shows a
 general error that doesn't name the cause. If a user can't register, ask them to
