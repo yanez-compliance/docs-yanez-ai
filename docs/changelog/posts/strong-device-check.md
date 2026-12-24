@@ -15,7 +15,8 @@ that registered a key passed Google's strictest device check.
 ## :material-rocket-launch: New
 
 - **`registration_strong_integrity` field.** Yanez turns it on per partner
-  account. Refuse the signature when it is `false`. See
+  account. If you rely on it, refuse the signature when it is `false` or
+  missing. See
   [Strong Device Check](../../yid/api/backend-api.md#strong-device-check) for
   what each value means.
 - The field is available in the test environment. Ask

@@ -86,7 +86,7 @@ for your account. Your responses then include `registration_strong_integrity`:
 | `true` | The Android phone that registered this key had the strong result at its latest registration. | Continue. |
 | `false` | The Android phone didn't have the strong result, or Yanez has no result for this key. | Refuse the signature or enrollment. |
 | `null` | The check doesn't apply. The key was registered on an iPhone or the web, you didn't send `public_key`, or the key isn't valid for this `yid`. | Decide on `yid_valid` and `public_key_valid`. |
-| Field missing | The check isn't turned on for your account. | Decide on `yid_valid` and `public_key_valid`. |
+| Field missing | The check isn't turned on for your account in this environment. | If you rely on the check, refuse and contact Yanez. Otherwise, decide on `yid_valid` and `public_key_valid`. |
 
 - Send the `public_key` that made the signature. Without a key, the field is
   always `null`.
@@ -95,8 +95,8 @@ for your account. Your responses then include `registration_strong_integrity`:
 - Keys registered before Yanez started storing this result return `false` until
   the user registers again on a phone that passes.
 - YanezYID signs on the phone and sends the result directly to you, so Yanez
-  can't block the signature. The check protects you only if you refuse on
-  `false`.
+  can't block the signature. The check protects you only if you refuse when the
+  field is `false` or missing.
 
 !!! note "Availability"
 
@@ -126,6 +126,7 @@ BASE_URL   = "https://ptest.yanez.ai"
 PARTNER_ID = "ptr_..."
 KEY_ID     = "key-1"
 PRIVATE_KEY = "..."  # 32-byte Ed25519 private key as hex
+STRONG_DEVICE_CHECK = False  # True if Yanez turned on the check for your account
 
 
 def b64url(raw: bytes) -> str:
@@ -166,12 +167,10 @@ def validate_pair(yid: str, public_key: Optional[str] = None) -> dict:
 
 if __name__ == "__main__":
     result = validate_pair(yid="<yid>", public_key="0x<hex>")
-    confirmed = (
-        result["yid_valid"]
-        and result["public_key_valid"]
-        # Present only if the strong device check is on for your account.
-        and result.get("registration_strong_integrity") is not False
-    )
+    confirmed = result["yid_valid"] and result["public_key_valid"]
+    # Treat a missing field like false, so a setup mistake can't skip the check.
+    if STRONG_DEVICE_CHECK and result.get("registration_strong_integrity", False) is False:
+        confirmed = False
     print("Confirmed" if confirmed else f"Rejected: {result}")
 ```
 

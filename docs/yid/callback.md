@@ -116,7 +116,8 @@ single-use even if verification fails.
    `(yid, group_public_key)` pair against the Yanez registry. If the
    [strong device check](api/backend-api.md#strong-device-check) is on for your
    account, this step is required: send the matched `group_public_key` and
-   refuse the callback when `registration_strong_integrity` is `false`.
+   refuse the callback when `registration_strong_integrity` is `false` or
+   missing.
 
 ## BLS Verification
 
@@ -239,7 +240,8 @@ user's real callback still gets through.
    and `public_key_valid` to be `true`. The callback reports its own keys, so
    without this check a forged callback could carry someone else's key. If the
    [strong device check](api/backend-api.md#strong-device-check) is on for your
-   account, also refuse when `registration_strong_integrity` is `false`.
+   account, also refuse when `registration_strong_integrity` is `false` or
+   missing.
 5. If you require a minimum tier, compare the matched key with the per-tier
    keys you stored at enrollment, as in step 8 of
    [Verification Steps](#verification-steps). `records/validate` confirms the

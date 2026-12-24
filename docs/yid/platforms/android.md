@@ -66,4 +66,5 @@ POST /api/partners/records/validate
 ```
 
 If the strong device check is on for your account, include the user's
-`public_key` and refuse when `registration_strong_integrity` is `false`.
+`public_key` and refuse when `registration_strong_integrity` is `false` or
+missing.
