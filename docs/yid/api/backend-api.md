@@ -67,10 +67,8 @@ detection happens at enrollment.
 
 ### Strong Device Check
 
-!!! note "Availability"
-
-    This check is available in the test environment only. Ask Yanez to confirm
-    the production date before you rely on it there.
+The strong device check is available in test and production, for selected
+partner accounts.
 
 Google Play Integrity is Google's service for checking that an Android phone is
 genuine and hasn't been tampered with. `MEETS_STRONG_INTEGRITY` is its strictest
@@ -101,6 +99,9 @@ include `registration_strong_integrity`:
 - A key registered before Yanez started storing this result returns `false` until
   the same key is registered again from a phone that passes. Registering a
   different key, such as on a second phone, doesn't change it.
+- In production, Yanez also refuses an Android registration that starts from your
+  link if the phone doesn't pass. A phone that registered without your link
+  isn't refused, so check the field on every signed callback.
 - YanezYID signs on the phone and sends the result directly to you, so Yanez
   can't block the signature. The check protects you only if you refuse when the
   field is `false` or missing.

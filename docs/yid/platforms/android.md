@@ -19,8 +19,19 @@ To register, an Android phone must pass Google Play Integrity, Google's check
 that the phone is genuine, at the `MEETS_DEVICE_INTEGRITY` level or higher.
 Emulators and most rooted phones don't pass.
 
-If you need the stricter `MEETS_STRONG_INTEGRITY` level, see
-[Strong Device Check](../api/backend-api.md#strong-device-check).
+In production, a phone must pass at the stricter `MEETS_STRONG_INTEGRITY` level
+in two cases:
+
+- **Your account has the strong device check, and the user registers from your
+  link.** Yanez turns this check on for selected partners. See
+  [Strong Device Check](../api/backend-api.md#strong-device-check).
+- **The phone connects from a data center.** This applies to users of every
+  partner. It means that Yanez identifies the phone's IP address as part of a
+  hosting network, not a home or mobile one. A VPN can cause this.
+
+If a phone doesn't pass, Yanez refuses the registration, and YanezYID shows a
+general error that doesn't name the cause. If a user can't register, ask them to
+turn off any VPN and try again on a home or mobile network.
 
 ## Public Key Discovery
 
