@@ -74,9 +74,10 @@ detection happens at enrollment.
 
 Google Play Integrity is Google's service for checking that an Android phone is
 genuine and hasn't been tampered with. `MEETS_STRONG_INTEGRITY` is its strictest
-result. If you accept only phones that pass at that level,
+result. If you need Android phones to pass at that level,
 [ask Yanez](../../support.md#get-in-touch) to turn on the strong device check
-for your account. Your responses then include `registration_strong_integrity`:
+for your account. It doesn't apply to iPhone or web users. Your responses then
+include `registration_strong_integrity`:
 
 ```json
 {
