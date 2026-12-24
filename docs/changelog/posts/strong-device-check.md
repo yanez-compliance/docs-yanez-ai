@@ -7,8 +7,9 @@ categories:
 
 # Strong device check in record validation
 
-`POST /api/partners/records/validate` can now tell you whether the Android phone
-that registered a key passed Google's strictest device check.
+In the test environment, `POST /api/partners/records/validate` can now tell you
+whether the Android phone that registered a key passed Google's strictest device
+check.
 
 <!-- more -->
 
@@ -19,7 +20,7 @@ that registered a key passed Google's strictest device check.
   missing. See
   [Strong Device Check](../../yid/api/backend-api.md#strong-device-check) for
   what each value means.
-- The field is available in the test environment. Ask
+- The field is available in the test environment only. Ask
   [Yanez](../../support.md#get-in-touch) to turn it on for your account and to
   confirm the production date.
 

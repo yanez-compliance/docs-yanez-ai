@@ -65,6 +65,8 @@ returned `yid` using:
 POST /api/partners/records/validate
 ```
 
-If the strong device check is on for your account, include the user's
-`public_key` and refuse when `registration_strong_integrity` is `false` or
-missing.
+If the [strong device check](../api/backend-api.md#strong-device-check) is on for
+your account, send the key that made the signature as `public_key`: the
+`group_public_key` in the callback's `keys` entry for `matched_tier`. Require
+`yid_valid` and `public_key_valid` to be `true`, and refuse when
+`registration_strong_integrity` is `false` or missing.

@@ -67,6 +67,11 @@ detection happens at enrollment.
 
 ### Strong Device Check
 
+!!! note "Availability"
+
+    This check is available in the test environment only. Ask Yanez to confirm
+    the production date before you rely on it there.
+
 Google Play Integrity is Google's service for checking that an Android phone is
 genuine and hasn't been tampered with. `MEETS_STRONG_INTEGRITY` is its strictest
 result. If you accept only phones that pass at that level,
@@ -88,20 +93,16 @@ for your account. Your responses then include `registration_strong_integrity`:
 | `null` | The check doesn't apply. The key was registered on an iPhone or the web, you didn't send `public_key`, or the key isn't valid for this `yid`. | Decide on `yid_valid` and `public_key_valid`. |
 | Field missing | The check isn't turned on for your account in this environment. | If you rely on the check, refuse and contact Yanez. Otherwise, decide on `yid_valid` and `public_key_valid`. |
 
-- Send the `public_key` that made the signature. Without a key, the field is
-  always `null`.
+- Send the key that made the signature: the `group_public_key` in the callback's
+  `keys` entry for `matched_tier`. Without a key, the field is always `null`.
 - The result comes from the phone's latest registration, not from the signature
   you are checking.
-- Keys registered before Yanez started storing this result return `false` until
-  the user registers again on a phone that passes.
+- A key registered before Yanez started storing this result returns `false` until
+  the same key is registered again from a phone that passes. Registering a
+  different key, such as on a second phone, doesn't change it.
 - YanezYID signs on the phone and sends the result directly to you, so Yanez
   can't block the signature. The check protects you only if you refuse when the
   field is `false` or missing.
-
-!!! note "Availability"
-
-    This field is available in the test environment. Ask Yanez to confirm the
-    production date before you rely on it there.
 
 ### Errors
 
