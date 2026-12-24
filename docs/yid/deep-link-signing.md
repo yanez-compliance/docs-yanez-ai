@@ -35,6 +35,7 @@ There is one exact path, `/open`, with nothing beneath it (`/open/foo` is a
 | `event` | yes | See [Supported Events](#supported-events). |
 | `description` | yes | Short human-readable label shown in YanezYID. Not shown when the link has terms. |
 | `terms` | no | What the user is approving, shown as a title, a summary, and labeled rows. Requires `method=post`. See [Approval Terms](#approval-terms). |
+| `return_url` | no | **YanezYID 1.7.0+**. Your page, opened in the phone's browser after the user approves. Requires `terms` and `method=post`. See [Return URL](#return-url). |
 | `app_id` | yes | Your `partner_id` (e.g. `ptr_416582cd9ea9bb6c3750de1c`). |
 | `kid` | no | Signing key id. Include if you manage multiple keys. |
 | `app_sig` | yes | Ed25519 signature. **Must be the last parameter.** |
@@ -147,6 +148,70 @@ If a rule fails, YanezYID shows an error and sends nothing, and
 sign only `message`. Set `description` to something like "Update YanezYID to
 approve this transfer", and treat a callback without a signed decision as not
 approved.
+
+## Return URL
+
+**Available in YanezYID 1.7.0 on iOS and Android.**
+
+Add `return_url` when the user opens your link in the browser on the same
+phone. After the user approves with a face scan and your callback accepts the
+[signed decision](callback.md#signed-decisions), YanezYID opens `return_url`
+in the phone's browser, so the user lands back on your page. A decline does
+not open it.
+
+`return_url` is a page on the same host as your `callback`, percent-encoded
+in the link. Set `resume_challenge` to your exact `request_id`, including
+letter case. For example, if `request_id` is `req_123`, use this destination
+before percent-encoding it:
+
+```
+https://app.example.com/vault?tab=keys&resume_challenge=req_123
+```
+
+Show the user where they will land by adding a `Return URL` row to `terms`,
+with the same URL minus `resume_challenge`:
+
+```json
+{
+  "title": "Unlock vault",
+  "summary": "Unlock your Main vault in this browser",
+  "details": [
+    {"label": "Vault", "value": "Main"},
+    {"label": "Return URL", "value": "https://app.example.com/vault?tab=keys"}
+  ]
+}
+```
+
+Rules:
+
+- A link with `return_url` must have `terms` and use `method=post`.
+- Choose a `request_id` of 1–128 ASCII characters from `A–Z`, `a–z`, `0–9`,
+  `.`, `_`, `:` and `-`. No prefix is required.
+- `return_url` and `callback` are HTTPS URLs on the same domain name, such
+  as `app.example.com`, with no port or login. `return_url` has no `#`
+  fragment and is at most 2,048 characters.
+- The `Return URL` row matches `return_url` exactly, apart from
+  `resume_challenge`. Preserve the order and encoding of the other query
+  parameters. Use a lowercase host and a path without percent escapes.
+- Use one `return_url`, one `Return URL` row and one `resume_challenge` that
+  matches `request_id`. Include `return_url` before computing `app_sig`.
+
+If a rule isn't met, YanezYID skips the return and shows no error. The user
+still approves, and your callback still receives the signed decision; the
+user just switches back to the browser on their own.
+
+When your page opens, look up the request from `resume_challenge` and show
+the result your backend verified. Use the verified decision as proof of approval.
+If the browser fails to open, let the user return manually. Do not submit
+the approval again.
+
+Leave out `return_url` when the user scans a QR code from a computer. Your
+page on the computer gets the result as usual (see
+[Client Result Delivery](callback.md#client-result-delivery)), and YanezYID
+shows its Done screen on the phone.
+
+For earlier app versions, keep your page ready to show the verified result
+when the user switches back manually.
 
 ## Signing
 
