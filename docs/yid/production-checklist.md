@@ -36,6 +36,8 @@ Before production launch, confirm:
   and refuses when `registration_strong_integrity` is `false` or missing.
 - If registry is unavailable at enrollment, binding is stored as provisional
   and backfilled — uniqueness guarantees are not claimed until confirmed.
+  If you rely on the strong device check, don't act on a provisional binding
+  until validation succeeds and the check passes.
 
 **Resilience & recovery**
 
